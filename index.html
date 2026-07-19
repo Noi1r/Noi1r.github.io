@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="description" content="Lizheng Wang - PhD student at SJTU. Research on zero-knowledge proofs for machine learning.">
+  <title>Lizheng Wang</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+    h1, h2, h3, h4, h5, h6 { color: #000000; position: relative; letter-spacing: 0; }
+    h1 { font-size: 1.8rem; margin: 2rem 0 0.65rem; }
+    h2 { font-size: 1.45rem; margin: 1.5rem 0 0.55rem; }
+    h3, h4, h5 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
+    p { margin: 0.7rem 0; }
+    ul, ol { margin: 0.5rem 0 0.9rem; padding-left: 1.2rem; }
+    li { margin: 0.28rem 0; }
+    strong { font-weight: 700; color: #1f3b5b; }
+    a {
+      color: #1d4e89;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      -webkit-transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    a:hover, a:focus {
+      color: #123a67;
+      border-bottom-color: currentColor;
+    }
+    .headerlink {
+      position: absolute;
+      left: -1.2em;
+      color: transparent;
+      border-bottom: none;
+      -webkit-transition: color 0.15s ease;
+      transition: color 0.15s ease;
+    }
+    .headerlink::after { content: "#"; }
+    h2:hover .headerlink,
+    h3:hover .headerlink { color: #b0b0b0; }
+    .headerlink:hover { color: #1d4e89 !important; border-bottom: none; }
+    a[href$=".pdf"]::after {
+      content: "PDF";
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      font-size: 0.7em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #b33;
+      background: #fdf0f0;
+      border: 1px solid #e8c8c8;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
+    /* publications */
+    .paper-item {
+      margin: 0 0 1.3rem;
+    }
+    .paper-item:last-child { margin-bottom: 0.3rem; }
+    .paper-title {
+      font-weight: 700;
+      font-size: 1.02em;
+      color: #1a2a3a;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+    .paper-meta {
+      margin: 0.2rem 0 0.25rem;
+    }
+    .paper-venue {
+      font-weight: 700;
+      color: #1f3b5b;
+    }
+    .paper-venue::before { content: "["; }
+    .paper-venue::after { content: "]"; }
+    a.paper-link {
+      border-bottom: none;
+    }
+    a.paper-link::before { content: "["; }
+    a.paper-link::after { content: "]"; }
+    a.paper-link:hover {
+      border-bottom: none;
+      color: #123a67;
+    }
+    .paper-authors {
+      margin: 0.25rem 0 0;
+      font-size: 0.88em;
+      color: #4a5568;
+      line-height: 1.5;
+    }
+    .paper-authors em {
+      font-style: normal;
+      font-weight: 600;
+      color: #1f3b5b;
+    }
+    .paper-desc {
+      margin: 0.35rem 0 0;
+      padding: 0.3rem 0 0.3rem 0.8rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.84em;
+      color: #566474;
+      line-height: 1.65;
+      letter-spacing: 0.008em;
+      border-left: 2px solid #cbd5df;
+    }
+    .contact-note {
+      margin: 0.75rem 0 1rem;
+      font-style: italic;
+      color: #4a4a4a;
+      line-height: 1.5;
+    }
+
+    /* intro: photo + text */
+    .intro {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .intro-text {
+      -webkit-box-flex: 1;
+      -ms-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    .intro-text h2:first-child {
+      font-size: 1.85rem;
+      margin: 0 0 0.5rem;
+    }
+    .intro-photo img {
+      width: 375px;
+      max-width: 32vw;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 14px; font-size: 16px; }
+      .intro {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .intro-photo img {
+        display: block;
+        width: 270px;
+        max-width: 100%;
+        margin: 0 auto 1rem;
+      }
+      .intro-text { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="intro">
+    <div class="intro-text">
+<h2 id="Lizheng-Wang-王栗政"><a href="#Lizheng-Wang-王栗政" class="headerlink" title="Lizheng Wang (王栗政)"></a>Lizheng Wang (王栗政)</h2><p>Hi, I am currently a 2nd year PhD student in the <a target="_blank" rel="noopener" href="https://www.cs.sjtu.edu.cn">Department of Computer Science and Engineering</a> at <a target="_blank" rel="noopener" href="https://www.sjtu.edu.cn">Shanghai Jiao Tong University</a> (SJTU), co-advised by Prof. <a target="_blank" rel="noopener" href="http://yuyu.hk">Yu Yu</a> and Prof. <a target="_blank" rel="noopener" href="https://huyuncong.com">Yuncong Hu</a>. Currently, my research focuses on zero-knowledge proofs for machine learning.</p>
+<p>Email: <a href="mailto:lizhengwang1124+homepage@gmail.com">lizhengwang1124+homepage@gmail.com</a></p>
+<p class="contact-note">
+  Feel free to email me with any ideas or just to say hi! I am always open to discussing research, collaborations, or anything else.
+</p>
+
+</div>
+    <div class="intro-photo"><img src="/imgs/blog.jpeg" width="450" height="300" alt="Lizheng Wang"></div>
+  </section>
+  <main>
+<h2 id="Education"><a href="#Education" class="headerlink" title="Education"></a>Education</h2><ul>
+<li>2024-Present: Ph.D. in Shanghai Jiao Tong University, advised by Prof. <a target="_blank" rel="noopener" href="http://yuyu.hk">Yu Yu</a> and Prof. <a target="_blank" rel="noopener" href="https://huyuncong.com">Yuncong Hu</a></li>
+<li>2020-2024: B.Eng. in Xidian University, advised by Prof. <a target="_blank" rel="noopener" href="https://web.xidian.edu.cn/lihui/index.html">Hui Li</a></li>
+</ul>
+<h2 id="Publications"><a href="#Publications" class="headerlink" title="Publications"></a>Publications</h2><div class="paper-item">
+  <div class="paper-title">Human-Readable Fingerprint for Large Language Models</div>
+  <div class="paper-meta">
+    <span class="paper-venue">NeurIPS 2024</span>
+    <a class="paper-link" target="_blank" rel="noopener" href="https://arxiv.org/abs/2312.04828">paper</a>
+    <a class="paper-link" target="_blank" rel="noopener" href="https://github.com/LUMIA-Group/HuRef">code</a>
+  </div>
+  <div class="paper-authors">Boyi Zeng, <em>Lizheng Wang</em>, Yuncong Hu, Yi Xu, Chenghu Zhou, Xinbing Wang, Yu Yu, Zhouhan Lin</div>
+  <div class="paper-desc">We propose HuRef, a training-free fingerprinting method for LLM copyright protection. We discover that the direction of LLM parameter vectors remains stable across different training stages, and design three invariant terms to uniquely identify a model's base origin. The fingerprint is mapped to a human-readable image via StyleGAN2, with zero-knowledge proofs ensuring honest generation.</div>
+</div>
+
+<div class="paper-item">
+  <div class="paper-title">zkAgent: Verifiable Agent Execution via One-Shot Complete LLM Inference Proof</div>
+  <div class="paper-meta">
+    <span class="paper-venue">CCS 2026</span>
+    <a class="paper-link" target="_blank" rel="noopener" href="https://eprint.iacr.org/2026/199">paper</a>
+    <a class="paper-link" target="_blank" rel="noopener" href="https://github.com/Noi1r">code</a>
+  </div>
+  <div class="paper-authors"><em>Lizheng Wang</em>, Hancheng Lou, Chongrong Li, Yu Yu, Yuncong Hu</div>
+  <div class="paper-desc">We present zkAgent, a system that uses zero-knowledge proofs to verify the entire agent execution including end-to-end LLM inference and tool interactions. By generating a single one-shot inference proof, zkAgent achieves a 294x speedup over prior work (zkGPT), reducing proving time to 1.05s/token for GPT-2 with 512 tokens, making verifiable agent execution practical for real-world deployment.</div>
+</div>
+
+<h2 id="Experience"><a href="#Experience" class="headerlink" title="Experience"></a>Experience</h2><ul>
+<li><strong>Research Intern</strong>, <a target="_blank" rel="noopener" href="https://sqz.ac.cn">Shanghai Qi Zhi Institute</a><br>Research about High Throughput Signature Verification, 2024.3-2024.8</li>
+</ul>
+<h2 id="Links"><a href="#Links" class="headerlink" title="Links"></a>Links</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://crypto.sjtu.edu.cn">LatticeLab</a> @ sjtu.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="http://blog.blackbird.wang">Moxuan Wang</a> @ xidian.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="http://d33b4t0.com">Hao Jiang(d33b4t0)</a> @ iie.ac.cn</li>
+<li><a target="_blank" rel="noopener" href="http://zhangzihan.com">Zihan Zhang(Ghost1032)</a> @ sjtu.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="https://sh1k4ku.github.io/">Zhuo Huang(sh1k4ku)</a> @ sjtu.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="https://haveyoutall.github.io/">Yituo He</a> @ sjtu.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="https://www.tnyuzg.com/">Tianyu Zhang</a> @ illinois.edu</li>
+<li><a target="_blank" rel="noopener" href="https://lqvir.github.io/">Qi Liu</a> @ sjtu.edu.cn</li>
+<li><a target="_blank" rel="noopener" href="https://www.cameudis.com/">Yang Yang</a> @ sjtu.edu.cn</li>
+</ul>
+<h2 id="Notes"><a href="#Notes" class="headerlink" title="Notes"></a>Notes</h2><ul>
+<li><a href="/notes/MSM.pdf">Multi-Scalar Multiplication (MSM)</a></li>
+<li><a href="/notes/Quantum-Computing-for-Cryptographer.pdf">Quantum Computing for Cryptographer</a></li>
+</ul>
+<h2 id="Interesting-Tools"><a href="#Interesting-Tools" class="headerlink" title="Interesting Tools"></a>Interesting Tools</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/Noi1r/proxy_tool">proxy_tool</a><br>One-liner shell helper to redirect proxy envs on remote SSH sessions to your local PC proxy, with auto client-IP detection.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Noi1r/beamer-skill">beamer-skill</a> · <a target="_blank" rel="noopener" href="https://ppt-dev.ub.ax/">online demo</a> · <a target="_blank" rel="noopener" href="https://github.com/Noi1r/beamer-skill/blob/main/example/zkagent_slides.pdf">[sample slide]</a><br>Give it a paper, and in ~10 minutes with ~6$ of Claude Opus 4.6[1M] tokens, it produces a presentation-ready Beamer slide deck you can almost directly use for your group seminar. Now also available as a hosted service at <a target="_blank" rel="noopener" href="https://ppt-dev.ub.ax/">ppt-dev.ub.ax</a> — upload a paper and get slides without any local setup.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Noi1r/powerpoint-skill">powerpoint-skill</a><br>Same idea as beamer-skill but outputs .pptx — supports custom PowerPoint templates so slides match your own branding, with similar ~10 min / ~6$ cost.</li>
+</ul>
+</main>
+</body>
+</html>
